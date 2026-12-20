@@ -4,6 +4,7 @@ import { useEffect, useState, useMemo } from "react";
 import { Search, Loader2, Filter, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Toaster, toast } from "sonner";
+import { getSession } from "next-auth/react";
 
 export default function InquiriesPage() {
   const [inquiries, setInquiries] = useState<any[]>([]);
@@ -19,45 +20,66 @@ export default function InquiriesPage() {
   const [sortBy, setSortBy] = useState("Newest");
 
   const fetchInquiries = async () => {
-    try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/admin/inquiries`);
-      if (res.ok) {
-        setInquiries(await res.json());
+  try {
+    const session = await getSession();
+    const token = (session?.user as any)?.accessToken;
+
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/admin/inquiries`,
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
       }
-    } catch (error) {
-      console.error(error);
-      toast.error("Failed to load inquiries");
-    } finally {
-      setLoading(false);
-    }
-  };
+    );
+
+    if (!res.ok) throw new Error(`Failed to load inquiries: ${res.status}`);
+
+    setInquiries(await res.json());
+  } catch (error) {
+    console.error("Failed to load inquiries:", error);
+    toast.error("Failed to load inquiries");
+  } finally {
+    setLoading(false);
+  }
+};
 
   useEffect(() => {
     fetchInquiries();
   }, []);
 
   const updateStatus = async (id: string, newStatus: string) => {
-    try {
-      // Optimistic update
-      setInquiries(prev => prev.map(inq => inq.id === id ? { ...inq, status: newStatus } : inq));
-      
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/admin/inquiries/${id}/status`, {
+  try {
+    const session = await getSession();
+    const token = (session?.user as any)?.accessToken;
+
+    if (!token) throw new Error("Authentication token missing");
+
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/admin/inquiries/${id}/status`,
+      {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
         body: JSON.stringify({ status: newStatus }),
-      });
-      
-      if (res.ok) {
-        toast.success(`Inquiry status updated to ${newStatus}`);
-      } else {
-        throw new Error("API error");
       }
-    } catch (error) {
-      console.error("Failed to update status");
-      toast.error("Failed to update status. Reverting...");
-      fetchInquiries(); // Revert
-    }
-  };
+    );
+
+    if (!res.ok) throw new Error(`Update failed: ${res.status}`);
+
+    setInquiries(prev =>
+      prev.map(inq => inq.id === id ? { ...inq, status: newStatus } : inq)
+    );
+
+    toast.success(`Inquiry status updated to ${newStatus}`);
+  } catch (error) {
+    console.error(error);
+    toast.error("Failed to update inquiry status");
+    fetchInquiries();
+  }
+};
 
   const getStatusColor = (status: string) => {
     switch (status) {
