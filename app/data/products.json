@@ -1,0 +1,93 @@
+[
+  {
+    "slug": "agrosafe-round-bottle",
+    "name": "AgroSafe Round Bottle",
+    "shape": "Round",
+    "material": "High-Density Polyethylene (HDPE)",
+    "shortDescription": "Chemical-resistant round HDPE bottle with UN-certified leak-proof sealing. Ideal for concentrated pesticides and liquid fertilizers.",
+    "description": "Engineered specifically for the agrochemical sector, this blow-moulded round HDPE bottle features extra-thick walls and a highly reliable neck seal to prevent hazardous chemical leakage. Extensively tested for drop resistance and environmental stress cracking, ensuring your pesticides and bio-stimulants reach farmers safely.",
+    "applications": [
+      "Concentrated Pesticides",
+      "Liquid Fertilizers",
+      "Herbicides",
+      "Fungicides"
+    ],
+    "moq": 1000,
+    "image": "/uploads/agro-round-500.jpg",
+    "gallery": ["/uploads/agro-round-500.jpg", "/uploads/agro-square-1000.jpg"],
+    "sizes": [
+      { "label": "100 ML", "capacityMl": 100 },
+      { "label": "250 ML", "capacityMl": 250 },
+      { "label": "500 ML", "capacityMl": 500 },
+      { "label": "1000 ML", "capacityMl": 1000 }
+    ],
+    "colours": [
+      { "name": "White", "hex": "#FFFFFF" },
+      { "name": "Agro Green", "hex": "#237A45" },
+      { "name": "Hazard Yellow", "hex": "#F5B301" },
+      { "name": "Safety Red", "hex": "#C0392B" },
+      { "name": "Industrial Black", "hex": "#1A1A1A" }
+    ],
+    "featured": true,
+    "category": "Round"
+  },
+  {
+    "slug": "chem-pro-jerry-can",
+    "name": "ChemPro Square Jerry Can",
+    "shape": "Square with Handle",
+    "material": "HDPE Heavy Duty",
+    "shortDescription": "Heavy-duty square HDPE jerry can designed for bulk agricultural chemicals. Stackable and durable.",
+    "description": "The ChemPro Square Jerry Can is built for the harshest agricultural environments. With an ergonomic integrated handle and a space-efficient stackable profile, it allows for safe transportation of high-volume fertilizers and strong weedicides. Manufactured with prime grade HDPE for ultimate chemical inertness.",
+    "applications": [
+      "Bulk Fertilizers",
+      "Strong Weedicides",
+      "Agricultural Adjuvants",
+      "Soil Conditioners"
+    ],
+    "moq": 1000,
+    "image": "/uploads/agro-square-1000.jpg",
+    "gallery": ["/uploads/agro-square-1000.jpg", "/uploads/agro-round-500.jpg"],
+    "sizes": [
+      { "label": "500 ML", "capacityMl": 500 },
+      { "label": "1000 ML", "capacityMl": 1000 }
+    ],
+    "colours": [
+      { "name": "White", "hex": "#FFFFFF" },
+      { "name": "Natural (Translucent)", "hex": "#EAEAEA" },
+      { "name": "Cobalt Blue", "hex": "#0A58CA" },
+      { "name": "Hazard Yellow", "hex": "#F5B301" }
+    ],
+    "featured": true,
+    "category": "Square"
+  },
+  {
+    "slug": "agro-dose-narrow-neck",
+    "name": "AgroDose Narrow Neck",
+    "shape": "Narrow Neck Round",
+    "material": "HDPE",
+    "shortDescription": "Compact narrow-neck bottle for precision dosing of high-concentration agrochemicals and field samples.",
+    "description": "Designed for controlled pouring and precision dosing, the AgroDose narrow neck bottle is the industry standard for highly concentrated pesticides and bio-activators. The tight neck tolerance ensures an exact fit with tamper-evident caps and induction wads, maintaining 100% product integrity.",
+    "applications": [
+      "High-Concentration Pesticides",
+      "Bio-Activators",
+      "Field Trial Samples",
+      "Growth Regulators"
+    ],
+    "moq": 1000,
+    "image": "/uploads/agro-narrow-100.jpg",
+    "gallery": ["/uploads/agro-narrow-100.jpg", "/uploads/agro-round-500.jpg"],
+    "sizes": [
+      { "label": "50 ML", "capacityMl": 50 },
+      { "label": "100 ML", "capacityMl": 100 },
+      { "label": "250 ML", "capacityMl": 250 }
+    ],
+    "colours": [
+      { "name": "White", "hex": "#FFFFFF" },
+      { "name": "Sky Blue", "hex": "#5B9DE0" },
+      { "name": "Forest Green", "hex": "#1E6E3A" },
+      { "name": "Amber", "hex": "#B8720B" }
+    ],
+    "featured": true,
+    "category": "Narrow Neck"
+  }
+]
